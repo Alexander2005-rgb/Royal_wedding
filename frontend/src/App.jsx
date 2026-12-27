@@ -19,9 +19,8 @@ import RSVPForm from "./components/RSVPForm";
 import AdminLogin from "./admin/AdminLogin";
 import AdminDashboard from "./admin/AdminDashboard";
 import ProtectedAdminRoute from "./admin/ProtectedAdminRoutes";
+import { API_BASE } from "./config/apiConfig";
 import "./index.css";
-
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function PublicInvitation() {
   const [language, setLanguage] = useState("hi");

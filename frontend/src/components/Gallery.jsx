@@ -3,9 +3,7 @@ import { Link } from "react-router-dom";
 import { X, ChevronLeft, ChevronRight, Heart, Camera, Upload } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
-
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-const API_ORIGIN = API_BASE.replace(/\/api\/?$/, "");
+import { API_BASE, API_ORIGIN } from "../config/apiConfig";
 
 const FALLBACK_PHOTOS = [
     {

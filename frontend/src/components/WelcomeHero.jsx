@@ -11,9 +11,7 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import useCountdown from "../hooks/useCountdown";
-
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
-const API_ORIGIN = API_BASE.replace(/\/api\/?$/, "");
+import { API_BASE, API_ORIGIN } from "../config/apiConfig";
 
 const THEMES = [
     { id: "maroon", hi: "शाही मरून", en: "Royal Maroon", dot: "#7c1d2e" },
