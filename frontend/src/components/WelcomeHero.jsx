@@ -50,7 +50,6 @@ export default function WelcomeHero({
     onEnter,
 }) {
     const [unsealed, setUnsealed] = useState(false);
-    const [genProgress, setGenProgress] = useState(0);
     const [opening, setOpening] = useState(false);
     const [tilt, setTilt] = useState({ x: 0, y: 0 });
     const [spot, setSpot] = useState({ x: 50, y: 50 });
@@ -63,20 +62,6 @@ export default function WelcomeHero({
 
     const tilakTime = useCountdown(wedding.tilakDate || "2027-02-11T12:00:00+05:30");
     const weddingTime = useCountdown(wedding.weddingDate);
-
-    useEffect(() => {
-        if (unsealed) return;
-        const timer = setInterval(() => {
-            setGenProgress((p) => {
-                if (p >= 100) {
-                    clearInterval(timer);
-                    return 100;
-                }
-                return p + 5;
-            });
-        }, 45);
-        return () => clearInterval(timer);
-    }, [unsealed]);
 
     useEffect(() => {
         axios
@@ -142,66 +127,31 @@ export default function WelcomeHero({
 
     return (
         <main className={`welcome-screen theme-${theme}`}>
-            {/* Stage 1: Futuristic Dual-Gate Live Pandal Generation */}
+            {/* Stage 1: Royal Curtain Gate with Dual 3D Bouquets of Lights */}
             <AnimatePresence>
                 {!unsealed && (
                     <motion.div
-                        className="royal-seal-overlay futuristic-gate"
+                        className="royal-seal-overlay"
                         initial={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.7 }}
                     >
-                        {/* Left Futuristic Gate */}
                         <motion.div
                             className="seal-curtain left"
                             exit={{ x: "-100%" }}
                             transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
                         >
-                            <div className="futuristic-grid" />
-                            <div className="futuristic-scanline" />
-                            <div className="holo-pillar left-pillar">
-                                <span className="holo-node" />
-                                <span className="holo-beam" />
-                                <span className="holo-node" />
-                            </div>
-                            <div className="gate-hud left-hud">
-                                <span className="hud-tag">◈ MANDAP CORE</span>
-                                <span className="hud-value">
-                                    {genProgress < 100
-                                        ? `GENERATING ${genProgress}%`
-                                        : "PANDAL ONLINE"}
-                                </span>
-                                <span className="hud-sub">💍 TILAK • 11 FEB {wedding.year}</span>
-                            </div>
                             <BouquetOfLights3D side="left" />
-                            <div className="holo-arch left-arch" />
                         </motion.div>
 
-                        {/* Right Futuristic Gate */}
                         <motion.div
                             className="seal-curtain right"
                             exit={{ x: "100%" }}
                             transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
                         >
-                            <div className="futuristic-grid" />
-                            <div className="futuristic-scanline reverse" />
-                            <div className="holo-pillar right-pillar">
-                                <span className="holo-node" />
-                                <span className="holo-beam" />
-                                <span className="holo-node" />
-                            </div>
-                            <div className="gate-hud right-hud">
-                                <span className="hud-tag">◈ ROYAL PORTAL</span>
-                                <span className="hud-value">
-                                    {genProgress < 100 ? "SYNCING LIGHTS..." : "LIGHTS READY"}
-                                </span>
-                                <span className="hud-sub">❤️ VIVAH • 16 FEB {wedding.year}</span>
-                            </div>
                             <BouquetOfLights3D side="right" />
-                            <div className="holo-arch right-arch" />
                         </motion.div>
 
-                        {/* Center Holographic Seal & Couple Projection */}
                         <motion.div
                             className="seal-center-content"
                             initial={{ scale: 0.9, opacity: 0 }}
@@ -209,61 +159,36 @@ export default function WelcomeHero({
                             exit={{ scale: 1.15, opacity: 0 }}
                             transition={{ duration: 0.5 }}
                         >
-                            <div className="futuristic-status-pill">
-                                <span className="status-pulse-dot" />
-                                <span>
-                                    {genProgress < 100
-                                        ? language === "hi"
-                                            ? `लाइव विवाह पांडाल तैयार हो रहा है... ${genProgress}%`
-                                            : `GENERATING LIVE PANDAL... ${genProgress}%`
-                                        : language === "hi"
-                                            ? "✨ लाइव विवाह पांडाल तैयार है"
-                                            : "✨ LIVE MARRIAGE PANDAL READY"}
-                                </span>
-                            </div>
-
                             <p className="ganesh-text">{t.blessing}</p>
 
                             <h2 className="seal-couple">
                                 {wedding.bride} <span>&amp;</span> {wedding.groom}
                             </h2>
 
-                            <div className="gen-progress-track" aria-hidden="true">
-                                <div
-                                    className="gen-progress-fill"
-                                    style={{ width: `${genProgress}%` }}
-                                />
-                            </div>
-
                             <p className="seal-hint">
                                 {language === "hi"
-                                    ? "पांडाल में प्रवेश करने के लिए खोलें पर क्लिक करें"
-                                    : "Tap OPEN to enter the live marriage pandal"}
+                                    ? "शाही निमंत्रण खोलने के लिए मुहर पर क्लिक करें"
+                                    : "Tap the royal seal to open your invitation"}
                             </p>
 
-                            <div className="orbital-seal-wrap">
-                                <span className="orbital-ring outer" />
-                                <span className="orbital-ring inner" />
-
-                                <motion.button
-                                    type="button"
-                                    className="royal-wax-seal futuristic-seal"
-                                    onClick={() => setUnsealed(true)}
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.92 }}
-                                    animate={{
-                                        boxShadow: [
-                                            "0 0 22px rgba(250, 204, 21, 0.45), inset 0 0 18px rgba(255,255,255,0.25)",
-                                            "0 0 48px rgba(250, 204, 21, 0.9), inset 0 0 24px rgba(255,255,255,0.45)",
-                                            "0 0 22px rgba(250, 204, 21, 0.45), inset 0 0 18px rgba(255,255,255,0.25)",
-                                        ],
-                                    }}
-                                    transition={{ duration: 2, repeat: Infinity }}
-                                >
-                                    <span>🪷</span>
-                                    <small>{language === "hi" ? "खोलें" : "OPEN"}</small>
-                                </motion.button>
-                            </div>
+                            <motion.button
+                                type="button"
+                                className="royal-wax-seal"
+                                onClick={() => setUnsealed(true)}
+                                whileHover={{ scale: 1.1, rotate: 4 }}
+                                whileTap={{ scale: 0.92 }}
+                                animate={{
+                                    boxShadow: [
+                                        "0 0 20px rgba(212,175,55,0.4)",
+                                        "0 0 42px rgba(212,175,55,0.8)",
+                                        "0 0 20px rgba(212,175,55,0.4)",
+                                    ],
+                                }}
+                                transition={{ duration: 2.2, repeat: Infinity }}
+                            >
+                                <span>🪷</span>
+                                <small>{language === "hi" ? "खोलें" : "OPEN"}</small>
+                            </motion.button>
                         </motion.div>
                     </motion.div>
                 )}
